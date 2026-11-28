@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "junctionDefs": [
+    "Pdu",
+    "EcucPdu"
+  ],
+  "hubThreshold": 12,
+  "protectedFilePatterns": [
+    "_prot_",
+    "_gen_"
+  ],
+  "uniqueKeys": [
+    {
+      "id": "dcm-did-identifier",
+      "def": "DcmDspDid",
+      "fields": [
+        "DcmDspDidIdentifier"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "DID identifiers must be unique across DcmDsp."
+    },
+    {
+      "id": "dcm-did-signal-data-ref",
+      "def": "DcmDspDidSignal",
+      "fields": [
+        "@DcmDspDidDataRef"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "Signals of the same DID cannot share the same DcmDspDataRef."
+    },
+    {
+      "id": "dcm-rid-identifier",
+      "def": "DcmDspRoutine",
+      "fields": [
+        "DcmDspRoutineIdentifier"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "Routine identifiers (RID) must be unique across DcmDsp."
+    },
+    {
+      "id": "dcm-session-level",
+      "def": "DcmDspSessionRow",
+      "fields": [
+        "DcmDspSessionLevel"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "DcmDspSessionLevel must be unique across DcmDspSessionRow entries."
+    },
+    {
+      "id": "dcm-security-level",
+      "def": "DcmDspSecurityRow",
+      "fields": [
+        "DcmDspSecurityLevel"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "DcmDspSecurityLevel must be unique across DcmDspSecurityRow entries."
+    },
+    {
+      "id": "dcm-service-id",
+      "def": "DcmDsdService",
+      "fields": [
+        "DcmDsdSidTabServiceId"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "UDS Service ID (SID) must be unique within a DcmDsdServiceTable."
+    },
+    {
+      "id": "dcm-subservice-id",
+      "def": "DcmDsdSubService",
+      "fields": [
+        "DcmDsdSubServiceId"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "SubFunction ID must be unique within its parent DcmDsdService."
+    },
+    {
+      "id": "dcm-protocol-id",
+      "def": "DcmDslProtocolRow",
+      "fields": [
+        "DcmDslProtocolID"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "DcmDslProtocolID must be unique across DcmDslProtocolRow entries."
+    },
+    {
+      "id": "dcm-rx-pdu-id",
+      "def": "DcmDslProtocolRx",
+      "fields": [
+        "DcmDslProtocolRxPduId"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "DcmDslProtocolRxPduId must be unique within DcmDslMainConnection."
+    },
+    {
+      "id": "dcm-subnet-number",
+      "def": "DcmDspComControlSpecificChannel",
+      "fields": [
+        "DcmDspSubnetNumber"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "Subnet IDs (DcmDspSubnetNumber) must be unique."
+    },
+    {
+      "id": "dcm-vehinfo-type",
+      "def": "DcmDspVehInfo",
+      "fields": [
+        "DcmDspVehInfoInfoType"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "OBD Mode 9 InfoType must be unique."
+    },
+    {
+      "id": "dcm-pid-identifier",
+      "def": "DcmDspPid",
+      "fields": [
+        "DcmDspPidIdentifier"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "OBD PID identifier must be unique."
+    },
+    {
+      "id": "can-controller-id",
+      "def": "CanController",
+      "fields": [
+        "CanControllerId"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE & chk:CanStack/Can/Can_Validations.chk",
+      "description": "CanControllerId must be unique within CanConfigSet."
+    },
+    {
+      "id": "can-hw-object-id",
+      "def": "CanHardwareObject",
+      "fields": [
+        "CanObjectId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE & chk:CanStack/Can/Can_Validations.chk",
+      "description": "CanObjectId must be unique across Can."
+    },
+    {
+      "id": "can-baudrate-cfg-id",
+      "def": "CanControllerBaudrateConfig",
+      "fields": [
+        "CanControllerBaudRateConfigID"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanControllerBaudRateConfigID must be unique per CanController."
+    },
+    {
+      "id": "canif-rx-pdu-id",
+      "def": "CanIfRxPduCfg",
+      "fields": [
+        "CanIfRxPduId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "CanIfRxPduId handle must be unique across CanIf."
+    },
+    {
+      "id": "canif-tx-pdu-id",
+      "def": "CanIfTxPduCfg",
+      "fields": [
+        "CanIfTxPduId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "CanIfTxPduId handle must be unique across CanIf."
+    },
+    {
+      "id": "canif-rx-canid-per-hrh",
+      "def": "CanIfRxPduCfg",
+      "fields": [
+        "@CanIfRxPduHrhIdRef",
+        "CanIfRxPduCanId",
+        "CanIfRxPduCanIdType"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "(CanIfRxPduHrhIdRef, CanIfRxPduCanId, CanIfRxPduCanIdType) must be unique."
+    },
+    {
+      "id": "cannm-node-id",
+      "def": "CanNmChannelConfig",
+      "fields": [
+        "CanNmNodeId"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanNmNodeId must be unique across CanNm channels."
+    },
+    {
+      "id": "cannm-comm-handle-ref",
+      "def": "CanNmChannelConfig",
+      "fields": [
+        "@CanNmComMNetworkHandleRef"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "Each CanNmChannelConfig must reference a unique ComMChannel."
+    },
+    {
+      "id": "cansm-network-index",
+      "def": "CanSMManagerNetwork",
+      "fields": [
+        "CanSMNetworkIndex"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanSMNetworkIndex must be unique within CanSMConfiguration."
+    },
+    {
+      "id": "cansm-trcv-id",
+      "def": "CanSMManagerNetwork",
+      "fields": [
+        "@CanSMTransceiverId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanSMTransceiverId must be unique across CanSMManagerNetwork."
+    },
+    {
+      "id": "cantp-rx-nsdu-ref",
+      "def": "CanTpRxNSdu",
+      "fields": [
+        "@CanTpRxNSduRef"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanTpRxNSduRef cannot be shared by multiple CanTpRxNSdu containers."
+    },
+    {
+      "id": "cantp-rx-nsdu-name",
+      "def": "CanTpRxNSdu",
+      "fields": [
+        "shortName"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanTpRxNSdu shortNames must be unique across all CanTpChannels."
+    },
+    {
+      "id": "cantp-tx-nsdu-name",
+      "def": "CanTpTxNSdu",
+      "fields": [
+        "shortName"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "CanTpTxNSdu shortNames must be unique across all CanTpChannels."
+    },
+    {
+      "id": "frtp-conn-la-ra",
+      "def": "FrTpConnection",
+      "fields": [
+        "FrTpLa",
+        "FrTpRa"
+      ],
+      "scope": "parent",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "FrTpConnection (FrTpLa, FrTpRa) combination must be unique."
+    },
+    {
+      "id": "nm-comm-channel-ref",
+      "def": "NmChannelConfig",
+      "fields": [
+        "@NmComMChannelRef"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "Each NmChannelConfig must reference a unique ComMChannel."
+    },
+    {
+      "id": "comm-channel-id",
+      "def": "ComMChannel",
+      "fields": [
+        "ComMChannelId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "ComMChannelId must be unique across ComM."
+    },
+    {
+      "id": "comm-user-id",
+      "def": "ComMUser",
+      "fields": [
+        "ComMUserIdentifier"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "ComMUserIdentifier must be unique across ComM."
+    },
+    {
+      "id": "nvm-block-id",
+      "def": "NvMBlockDescriptor",
+      "fields": [
+        "NvMNvramBlockIdentifier"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "NvMNvramBlockIdentifier must be unique across NvM."
+    },
+    {
+      "id": "fee-block-number",
+      "def": "FeeBlockConfiguration",
+      "fields": [
+        "FeeBlockNumber"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "FeeBlockNumber must be unique across Fee."
+    },
+    {
+      "id": "port-pin-id",
+      "def": "PortPin",
+      "fields": [
+        "PortPinId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "PortPinId must be unique across Port."
+    },
+    {
+      "id": "spi-channel-id",
+      "def": "SpiChannel",
+      "fields": [
+        "SpiChannelId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "SpiChannelId must be unique across Spi."
+    },
+    {
+      "id": "spi-job-id",
+      "def": "SpiJob",
+      "fields": [
+        "SpiJobId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "SpiJobId must be unique across Spi."
+    },
+    {
+      "id": "spi-sequence-id",
+      "def": "SpiSequence",
+      "fields": [
+        "SpiSequenceId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "SpiSequenceId must be unique across Spi."
+    },
+    {
+      "id": "gpt-channel-id",
+      "def": "GptChannelConfiguration",
+      "fields": [
+        "GptChannelId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "GptChannelId must be unique across Gpt."
+    },
+    {
+      "id": "pwm-channel-id",
+      "def": "PwmChannel",
+      "fields": [
+        "PwmChannelId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "PwmChannelId must be unique across Pwm."
+    },
+    {
+      "id": "adc-group-id",
+      "def": "AdcGroup",
+      "fields": [
+        "AdcGroupId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "AdcGroupId must be unique across Adc."
+    },
+    {
+      "id": "cryif-key-id",
+      "def": "CryIfKey",
+      "fields": [
+        "CryIfKeyId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "CryIfKeyId must be unique across CryIf."
+    },
+    {
+      "id": "csm-job-id",
+      "def": "CsmJob",
+      "fields": [
+        "CsmJobId"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "confrules:SYMBOLIC-NAME-VALUE",
+      "description": "CsmJobId must be unique across Csm."
+    }
+  ],
+  "crossDefUniqueNames": [
+    {
+      "id": "dcm-global-row-shortnames",
+      "defs": [
+        "DcmDspSessionRow",
+        "DcmDspSecurityRow",
+        "DcmDslProtocolRow",
+        "DcmDsdServiceTable"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "ShortNames across DcmDspSessionRow, DcmDspSecurityRow, DcmDslProtocolRow, and DcmDsdServiceTable must be mutually unique."
+    },
+    {
+      "id": "com-global-shortnames",
+      "defs": [
+        "ComSignal",
+        "ComSignalGroup",
+        "ComIPdu",
+        "ComIPduGroup"
+      ],
+      "scope": "module",
+      "severity": "error",
+      "source": "autosar-spec",
+      "description": "ShortNames across ComSignal, ComSignalGroup, ComIPdu, and ComIPduGroup must be mutually unique."
+    }
+  ],
+  "rules": [
+    {
+      "id": "cannm-comm-full-nm",
+      "name": "CanNm channel requires ComM channel ComMNmVariant = FULL",
+      "enabled": true,
+      "severity": "warning",
+      "sourceDef": "CanNmChannelConfig",
+      "targetDef": "ComMChannel",
+      "when": {
+        "kind": "exists"
+      },
+      "via": {
+        "kind": "ref",
+        "refName": "CanNmComMNetworkHandleRef"
+      },
+      "then": [
+        {
+          "do": "paramEquals",
+          "param": "ComMNetworkManagement.ComMNmVariant",
+          "value": "FULL"
+        }
+      ],
+      "suggestion": "Update the referenced ComMChannel/ComMNetworkManagement container's ComMNmVariant parameter to FULL."
+    },
+    {
+      "id": "dcm-did-has-identifier",
+      "name": "Every DcmDspDid must define DcmDspDidIdentifier",
+      "enabled": true,
+      "severity": "error",
+      "sourceDef": "DcmDspDid",
+      "targetDef": "DcmDspDid",
+      "when": {
+        "kind": "exists"
+      },
+      "via": {
+        "kind": "self"
+      },
+      "then": [
+        {
+          "do": "paramPresent",
+          "param": "DcmDspDidIdentifier"
+        }
+      ],
+      "suggestion": "Set DcmDspDidIdentifier on every DcmDspDid container."
+    }
+  ],
+  "aqlRules": [
+    {
+      "id": "cannm-timeout-vs-cycle",
+      "name": "CanNmTimeoutTime must be at least 2x CanNmMsgCycleTime",
+      "enabled": true,
+      "severity": "error",
+      "targetDefs": [
+        "CanNmChannelConfig"
+      ],
+      "source": "autosar-spec",
+      "violationQuery": "SELECT c.uid, c.path, c.name, c.CanNmTimeoutTime, c.CanNmMsgCycleTime FROM CanNmChannelConfig c WHERE c.CanNmTimeoutTime < c.CanNmMsgCycleTime * 2;",
+      "message": "CanNmTimeoutTime must be >= 2 * CanNmMsgCycleTime to avoid premature NM timeouts.",
+      "suggestion": "Increase CanNmTimeoutTime or reduce CanNmMsgCycleTime."
+    },
+    {
+      "id": "dcm-routine-has-subfunc",
+      "name": "DcmDspRoutine must support at least one subfunction",
+      "enabled": true,
+      "severity": "error",
+      "targetDefs": [
+        "DcmDspRoutine"
+      ],
+      "source": "autosar-spec",
+      "violationQuery": "SELECT r.uid, r.path, r.name FROM DcmDspRoutine r WHERE NOT HAS_CHILD(r, 'DcmDspStartRoutine') AND NOT HAS_CHILD(r, 'DcmDspStopRoutine') AND NOT HAS_CHILD(r, 'DcmDspRequestRoutineResults');",
+      "message": "At least one of StartRoutine, StopRoutine, or RequestRoutineResults must be configured under DcmDspRoutine.",
+      "suggestion": "Add a DcmDspStartRoutine, DcmDspStopRoutine, or DcmDspRequestRoutineResults child container."
+    },
+    {
+      "id": "dcm-did-signal-pos-byte-aligned",
+      "name": "DcmDspDidSignal DataPos must be byte-aligned (multiple of 8)",
+      "enabled": true,
+      "severity": "error",
+      "targetDefs": [
+        "DcmDspDidSignal"
+      ],
+      "source": "autosar-spec",
+      "violationQuery": "SELECT s.uid, s.path, s.name, s.DcmDspDidDataPos FROM DcmDspDidSignal s WHERE s.DcmDspDidDataPos IS NOT NULL AND MOD(s.DcmDspDidDataPos, 8) != 0;",
+      "message": "DcmDspDidDataPos must be 0 or a multiple of 8 bits.",
+      "suggestion": "Set DcmDspDidDataPos to a multiple of 8 (e.g. 0, 8, 16, ...)."
+    }
+  ]
+}

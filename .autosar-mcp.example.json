@@ -1,0 +1,7 @@
+{
+  "projectName": "MyEcuProject",
+  "schemaPath": "./input/schema.json",
+  "instancesPath": "./input/instances.json",
+  "rulesPath": "./rules/default-rules.json",
+  "readOnly": false
+}

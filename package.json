@@ -1,0 +1,43 @@
+{
+  "name": "@company/autosar-mcp",
+  "version": "0.1.0",
+  "description": "Chrome DevTools-inspired MCP server for AUTOSAR ECUC projects: A11y-style semantic tree snapshots, reference graph & chain tracing, schema-validated transactional edits, and domain skill integration.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "autosar-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "rules",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -w -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start": "node dist/cli.js"
+  },
+  "keywords": [
+    "autosar",
+    "ecuc",
+    "arxml",
+    "mcp",
+    "model-context-protocol",
+    "agent"
+  ],
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.0"
+  }
+}
